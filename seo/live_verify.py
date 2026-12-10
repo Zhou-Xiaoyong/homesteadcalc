@@ -41,13 +41,18 @@ def fetch(path, follow=True, timeout=25):
     opener = urllib.request.build_opener(
         urllib.request.HTTPRedirectHandler() if follow else urllib.request.HTTPErrorProcessor()
     )
-    try:
-        with opener.open(req, timeout=timeout) as r:
-            return r.status, r.geturl(), r.read()
-    except urllib.error.HTTPError as e:
-        return e.code, e.geturl(), e.read()
-    except Exception as e:
-        return None, str(e), b""
+    # Cloudflare occasionally drops a TLS handshake from this stack; one retry
+    # separates a real outage from a transport hiccup.
+    for attempt in range(2):
+        try:
+            with opener.open(req, timeout=timeout) as r:
+                return r.status, r.geturl(), r.read()
+        except urllib.error.HTTPError as e:
+            return e.code, e.geturl(), e.read()
+        except Exception as e:
+            if attempt:
+                return None, str(e), b""
+            time.sleep(2)
 
 
 def strip_tags(s):
@@ -93,6 +98,9 @@ def local_linkers(clean_url):
             full = os.path.join(dirpath, fn)
             rel = os.path.relpath(full, ROOT).replace(os.sep, "/")
             if rel == clean_url.lstrip("/") + ".html":
+                continue
+            if rel == "blog/index.html":
+                # the card and guide count on this page are already checked in step 3
                 continue
             try:
                 if 'href="%s"' % clean_url in open(full, encoding="utf-8").read():
