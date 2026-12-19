@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://homesteadcalc.com/calculators/frost-date</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -254,7 +254,7 @@
   </url>
   <url>
     <loc>https://homesteadcalc.com/blog/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -566,7 +566,7 @@
   </url>
   <url>
     <loc>https://homesteadcalc.com/calculators/soil-ph-amendment</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -896,13 +896,13 @@
   </url>
   <url>
     <loc>https://homesteadcalc.com/blog/grow-your-own-christmas-tree</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://homesteadcalc.com/blog/christmas-lights-cost</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -927,6 +927,12 @@
   <url>
     <loc>https://homesteadcalc.com/blog/how-many-christmas-cookies-per-person</loc>
     <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://homesteadcalc.com/blog/can-you-plant-a-christmas-tree-after-christmas</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
